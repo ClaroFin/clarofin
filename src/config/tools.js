@@ -55,7 +55,7 @@ export const TOOLS = [
     label: 'Letras Chiquitas',
     shortLabel: 'Letras chiquitas',
     icon: FileSearch,
-    status: 'soon',
+    status: 'ready',
     accent: 'violet',
   },
   {

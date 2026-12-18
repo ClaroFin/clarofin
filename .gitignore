@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Variables de entorno y configuración local
+.env
+.env.*
+!.env.example
+.vercel
