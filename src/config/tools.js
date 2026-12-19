@@ -63,7 +63,7 @@ export const TOOLS = [
     label: 'Antes de Firmar',
     shortLabel: 'Antes de firmar',
     icon: ClipboardCheck,
-    status: 'soon',
+    status: 'ready',
     accent: 'teal',
   },
 ]

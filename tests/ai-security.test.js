@@ -38,12 +38,12 @@ test('archivos protegidos conservan exactamente su SHA-256 original', () => {
   for (const [file, hash] of Object.entries(expected)) assert.equal(sha(file), hash, `${file} fue modificado`)
 })
 
-test('Antes de Firmar, navegación y herramientas no fueron modificadas funcionalmente', () => {
+test('Antes de Firmar está habilitado y conserva su ruta', () => {
   const app = read('src/App.jsx')
   assert.match(app, /checklist: SigningChecklist/)
   assert.match(app, /import SigningChecklist from '\.\/pages\/SigningChecklist\.jsx'/)
   const tools = read('src/config/tools.js')
-  assert.match(tools.slice(tools.indexOf("id: 'checklist'")).split('},')[0], /status: 'soon'/)
+  assert.match(tools.slice(tools.indexOf("id: 'checklist'")).split('},')[0], /status: 'ready'/)
 })
 
 test('no se borró ningún archivo antiguo o duplicado', () => {

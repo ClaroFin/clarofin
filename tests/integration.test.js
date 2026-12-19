@@ -76,7 +76,7 @@ test('navegación: traductor registrado, listo y el resto sin cambios', () => {
   const block = (id) => tools.slice(tools.indexOf(`id: '${id}'`)).split('},')[0]
   assert.match(block('translator'), /status: 'ready'/)
   assert.match(block('simulator'), /status: 'ready'/)
-  assert.match(block('checklist'), /status: 'soon'/)
+  assert.match(block('checklist'), /status: 'ready'/)
   const app = read('src/App.jsx')
   assert.match(app, /translator: ContractTranslator/)
   assert.match(app, /import ContractTranslator from '\.\/pages\/ContractTranslator\.jsx'/)
