@@ -92,9 +92,9 @@ export default function AiPreviewDialog({ text, aiConsent, onCancel, onConfirm }
             type="checkbox"
             checked={redact}
             onChange={(event) => {
-  setRedact(event.target.checked)
-  setConfirmed(false)
-}}
+              setRedact(event.target.checked)
+              setConfirmed(false)
+            }}
             className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-violet-600"
           />
           <span>

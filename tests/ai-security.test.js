@@ -82,7 +82,7 @@ test('la clave solo se lee en el backend, desde process.env/env inyectado', () =
   const users = [...filesIn('api', ['.js']), ...filesIn('src', ['.js', '.jsx'])]
     .filter((f) => readFileSync(f, 'utf8').includes('GEMINI_API_KEY'))
     .map((f) => relative(root, f))
-assert.deepEqual(users, [join('api', '_lib', 'handler.js')])
+  assert.deepEqual(users, [join('api', '_lib', 'handler.js')])
   assert.match(read('api/_lib/handler.js'), /env = process\.env/)
 })
 
@@ -184,9 +184,12 @@ test('el frontend deja ver el consentimiento independiente y la vista previa ant
   assert.match(consent, /no garantiza anonimizar/)
 })
 
-test('sin dependencias nuevas: package.json conserva las mismas librerías', () => {
+test('dependencias de ClaroFin y lectura local de documentos limitadas a la lista aprobada', () => {
   const pkg = JSON.parse(read('package.json'))
-  assert.deepEqual(Object.keys(pkg.dependencies).sort(), ['@tailwindcss/vite', 'lucide-react', 'react', 'react-dom', 'tailwindcss'])
+  assert.deepEqual(Object.keys(pkg.dependencies).sort(), [
+    '@tailwindcss/vite', '@tesseract.js-data/spa', 'lucide-react', 'pdfjs-dist',
+    'react', 'react-dom', 'tailwindcss', 'tesseract.js', 'tesseract.js-core',
+  ])
   assert.deepEqual(Object.keys(pkg.devDependencies).sort(), ['@types/react', '@types/react-dom', '@vitejs/plugin-react', 'oxlint', 'vite'])
   assert.ok(!existsSync(resolve(root, 'vercel.json')), 'no se agregan configuraciones innecesarias de Vercel')
 })

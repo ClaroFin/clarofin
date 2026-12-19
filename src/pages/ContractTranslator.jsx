@@ -3,6 +3,7 @@ import { FileSearch, Sparkles, SearchCheck, RotateCcw, CircleAlert, LoaderCircle
 import PrivacyConsent from '../components/PrivacyConsent.jsx'
 import ClauseAlerts from '../components/ClauseAlerts.jsx'
 import LocalExplanation from '../components/LocalExplanation.jsx'
+import DocumentImport from '../components/DocumentImport.jsx'
 import ModeSelector from '../components/ModeSelector.jsx'
 import AiConsent from '../components/AiConsent.jsx'
 import AiPreviewDialog from '../components/AiPreviewDialog.jsx'
@@ -15,6 +16,8 @@ import { requestAiExplanation } from '../utils/aiClient.js'
 const PROCESSING_DELAY_MS = 350
 
 export default function ContractTranslator() {
+  const [importBusy, setImportBusy] = useState(false)
+  const [importKey, setImportKey] = useState(0)
   const [text, setText] = useState('')
   const [consent, setConsent] = useState(false)
   const [textError, setTextError] = useState('')
@@ -94,7 +97,7 @@ export default function ContractTranslator() {
 
   // Paso 1 del análisis con IA: valida y abre la vista previa. NO envía nada todavía.
   const handleAiPrepare = () => {
-    if (aiStatus === 'loading') return
+    if (importBusy || aiStatus === 'loading') return
     const readiness = checkAiReadiness({ text, aiConsent })
     if (!readiness.ok) {
       if (readiness.code === 'no_ai_consent') {
@@ -149,6 +152,7 @@ export default function ContractTranslator() {
 
   const handleAnalyze = (event) => {
     event.preventDefault()
+    if (importBusy) return
     if (mode === 'ai') {
       handleAiPrepare()
       return
@@ -182,6 +186,8 @@ export default function ContractTranslator() {
   }
 
   const handleClear = () => {
+    setImportKey(value => value + 1)
+    setImportBusy(false)
     window.clearTimeout(timerRef.current)
     abortRef.current?.abort()
     abortRef.current = null
@@ -198,6 +204,12 @@ export default function ContractTranslator() {
     setProcessing(false)
     setResult(null)
     textareaRef.current?.focus()
+  }
+
+  const useDocumentText = value => {
+    handleClear()
+    setText(value)
+    window.requestAnimationFrame(() => textareaRef.current?.focus())
   }
 
   const length = text.length
@@ -220,12 +232,11 @@ export default function ContractTranslator() {
           </span>
         </h1>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-          Pega una cláusula o un contrato y te señalamos, en palabras sencillas, qué puntos conviene
-          revisar y qué preguntar antes de firmar.
+          Pega el texto o elige un PDF o una foto. Te explicamos qué revisar y qué preguntar antes de firmar.
         </p>
       </div>
 
-      <ModeSelector mode={mode} onChange={handleModeChange} />
+      <ModeSelector disabled={importBusy} mode={mode} onChange={handleModeChange} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
         {/* ENTRADA */}
@@ -235,6 +246,8 @@ export default function ContractTranslator() {
           className="anim-fade-up min-w-0 space-y-5 rounded-3xl border border-line bg-white p-5 shadow-[var(--shadow-card)] sm:p-7"
           style={{ '--d': '80ms' }}
         >
+          <DocumentImport key={importKey} disabled={processing || aiLoading} hasText={!!text}
+            onBusy={setImportBusy} onUse={useDocumentText} />
           <div>
             <label htmlFor="contract-text" className="mb-1.5 block text-sm font-semibold text-ink">
               Texto de la cláusula o contrato
@@ -243,8 +256,9 @@ export default function ContractTranslator() {
               id="contract-text"
               ref={textareaRef}
               value={text}
+              readOnly={importBusy || aiLoading || processing}
               onChange={handleTextChange}
-              rows={12}
+              rows={8}
               spellCheck={false}
               autoComplete="off"
               placeholder="Pega aquí el texto. Ejemplo: «El acreditado pagará intereses moratorios por cada día de atraso…»"
@@ -286,7 +300,7 @@ export default function ContractTranslator() {
 
           <div className="flex flex-col gap-3 sm:flex-row">
             {aiMode ? (
-              <button type="submit" disabled={aiLoading} className="btn btn-primary flex-1 disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" disabled={aiLoading || importBusy} className="btn btn-primary flex-1 disabled:cursor-not-allowed disabled:opacity-70">
                 {aiLoading ? (
                   <LoaderCircle size={20} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
                 ) : (
@@ -295,7 +309,7 @@ export default function ContractTranslator() {
                 {aiLoading ? 'Consultando a Gemini…' : 'Revisar y enviar a Gemini'}
               </button>
             ) : (
-              <button type="submit" disabled={processing} className="btn btn-primary flex-1 disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" disabled={processing || importBusy} className="btn btn-primary flex-1 disabled:cursor-not-allowed disabled:opacity-70">
                 {processing ? (
                   <LoaderCircle size={20} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
                 ) : (
@@ -407,8 +421,8 @@ function EmptyState({ ai = false }) {
       <h2 className="mt-4 text-lg font-bold text-navy">Aquí aparecerá tu análisis</h2>
       <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-muted">
         {ai
-          ? 'Pega el texto, autoriza el envío a Google y pulsa «Revisar y enviar a Gemini». Antes de enviar verás el texto y podrás cancelar.'
-          : 'Pega el texto, acepta el aviso de privacidad y pulsa «Analizar texto».'}
+          ? 'Revisa el texto, autoriza el envío a Google y pulsa «Revisar y enviar a Gemini». Antes de enviar verás el texto y podrás cancelar.'
+          : 'Revisa el texto, acepta el aviso de privacidad y pulsa «Analizar texto».'}
       </p>
       <p className="mx-auto mt-4 flex max-w-sm items-start justify-center gap-2 text-left text-sm text-muted">
         <ListChecks size={18} className="mt-0.5 shrink-0 text-violet-ink" aria-hidden="true" />
