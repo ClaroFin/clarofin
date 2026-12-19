@@ -1,4 +1,5 @@
 import { ShieldCheck } from 'lucide-react'
+import Aprende from '../learn/Aprende.jsx'
 import { TopNavigation } from './Navigation.jsx'
 
 export default function Header({ activeTool, onChange }) {
@@ -6,7 +7,7 @@ export default function Header({ activeTool, onChange }) {
     <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-md">
       {/* Línea de acento con los colores de la marca */}
       <div aria-hidden="true" className="h-1 w-full bg-gradient-to-r from-brand via-violet to-teal" />
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-4 py-3 md:py-3.5">
+      <div className="lf-app-header mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 md:py-3.5">
         <div className="flex min-w-0 items-center gap-3">
           <span
             aria-hidden="true"
@@ -22,6 +23,7 @@ export default function Header({ activeTool, onChange }) {
           </div>
         </div>
         <TopNavigation activeTool={activeTool} onChange={onChange} />
+        <Aprende />
       </div>
     </header>
   )

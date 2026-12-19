@@ -1,0 +1,225 @@
+/* Entrada a Aprende y ajustes de espacio para conservar las tres herramientas. */
+.lf-open, .lf-bar button, .lf-next, .lf-reset {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 13px; font-weight: 700; font-size: 14px; min-height: 44px; padding: 8px 15px;
+}
+.lf-open { flex-shrink: 0; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8 }
+.lf-open:hover { background: #dbeafe }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lf-app-header { flex-wrap: wrap; padding-block: 9px; row-gap: 8px }
+  .lf-app-header nav { width: 100%; order: 3 }
+  .lf-app-header ul { justify-content: center }
+}
+@media (max-width: 389px) {
+  .lf-app-header p + p { display: none }
+  .lf-open { padding-inline: 10px }
+}
+
+html:has(.lf-page[open]) { overflow: hidden }
+.lf-page {
+  --accent: #1d4ed8; --tint: #eff6ff; --soft: #dbeafe; --deep: #172d85;
+  position: fixed; inset: 0; margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+  max-width: none; max-height: none; border: 0; overflow-y: auto; overscroll-behavior: contain;
+  scroll-padding-block: 82px 20px; color: #0f172a; line-height: 1.55;
+  background: radial-gradient(ellipse 60% 360px at 8% 5%, var(--soft), transparent),
+    radial-gradient(ellipse 60% 360px at 90% 0, #ede9fe, transparent), #f7f9fd;
+}
+.lf-page [data-topic="tarjeta"], .lf-page[data-topic="tarjeta"] {
+  --accent: #6d28d9; --tint: #f5f3ff; --soft: #ede9fe; --deep: #421473;
+}
+.lf-page [data-topic="deudas"], .lf-page[data-topic="deudas"] {
+  --accent: #0f766e; --tint: #f0fdfa; --soft: #ccfbf1; --deep: #064953;
+}
+.lf-topics [data-topic="cat"] { --accent: #1d4ed8; --tint: #eff6ff; --soft: #dbeafe }
+.lf-page svg { flex: none }
+.lf-page [tabindex="-1"]:focus { outline: none }
+.lf-page button { transition: background-color .18s, border-color .18s, transform .18s }
+.lf-wrap { width: min(100% - 40px, 1000px); margin-inline: auto }
+.lf-bar { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid #e2e8f0 }
+.lf-bar::before { display: block; content: ""; height: 4px; background: linear-gradient(90deg,#2563eb,#8b5cf6,#14b8a6) }
+.lf-bar .lf-wrap, .lf-intro, .lf-practice-label, .lf-slider label, .lf-debts p, .lf-receipt dl div {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.lf-bar .lf-wrap { min-height: 68px }
+.lf-bar button { border: 1px solid #dbe2ee; gap: 0 }
+.lf-bar button svg { margin-right: 8px }
+.lf-bar button span { white-space: pre }
+.lf-bar button:hover { background: #f1f5f9 }
+.lf-brand, .lf-intro p, .lf-progress, .lf-dots, .lf-caption, .lf-practice-label span, .lf-sources a, .lf-dates dt {
+  display: flex; align-items: center; gap: 7px;
+}
+.lf-brand { font-size: 24px; letter-spacing: -.9px; gap: 10px }
+.lf-brand b { font-weight: 800 }
+.lf-brand b span { color: #2563eb }
+.lf-brand > span, .lf-topics button > span {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+}
+.lf-brand > span { background: linear-gradient(135deg,#2563eb,#7c3aed); color: white; box-shadow: 0 5px 12px #2563eb35 }
+.lf-content { padding: 26px 0 max(30px,env(safe-area-inset-bottom)) }
+.lf-intro p, .lf-practice-label span:first-child {
+  text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 800; color: var(--accent);
+}
+.lf-progress { font-size: 13px; font-weight: 600; color: #475569; gap: 12px }
+.lf-dots { gap: 4px }
+.lf-dots i { width: 21px; height: 6px; border-radius: 4px; background: #cbd5e1 }
+.lf-dots .lf-filled { background: #0d9488 }
+.lf-topics { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 14px 0 25px }
+.lf-topics button {
+  position: relative; background: white; min-width: 0; border: 1px solid #dce3ed; border-radius: 17px;
+  display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; padding: 12px 16px;
+  box-shadow: var(--shadow-card);
+}
+.lf-topics button > span { background: var(--soft); color: var(--accent) }
+.lf-topics button[aria-current], .lf-topics button:hover {
+  border-color: var(--accent); color: var(--accent); background: var(--tint);
+}
+.lf-topics button[aria-current] { box-shadow: 0 0 0 1px var(--accent), 0 5px 14px var(--soft) }
+.lf-topics button[aria-current] > span { background: var(--accent); color: white }
+.lf-complete { color: #047857; margin-left: auto }
+.lf-introduction { margin-bottom: 22px }
+.lf-introduction h1 { font-size: clamp(27px,3vw,36px); letter-spacing: -.04em; font-weight: 800; line-height: 1.18; text-wrap: balance }
+.lf-introduction p { color: #475569; max-width: 820px; margin-top: 8px }
+.lf-grid { display: grid; grid-template-columns: minmax(0,1.52fr) minmax(0,1fr); gap: 22px; align-items: start }
+.lf-box { padding: 24px; border-radius: 23px; background: white; border: 1px solid #e2e8f0; box-shadow: var(--shadow-card); font-size: 15px }
+.lf-box h2 { font-weight: 750; font-size: 21px; line-height: 1.32; letter-spacing: -.025em }
+.lf-sample > p, .lf-details > p, .lf-card-payments p { color: #475569; margin-top: 8px }
+.lf-options, .lf-answers { display: grid; gap: 9px; margin: 16px 0 }
+.lf-options { grid-template-columns: 1fr 1fr; background: #f1f5f9; border-radius: 14px; padding: 4px; gap: 4px }
+.lf-options button {
+  border-radius: 11px; display: flex; align-items: center; gap: 5px; justify-content: center;
+  color: #475569; min-height: 42px; padding: 5px; font-size: 14px; font-weight: 700;
+}
+.lf-options button:hover { color: var(--accent) }
+.lf-options [aria-pressed="true"], .lf-options [aria-pressed="true"]:hover { background: var(--accent); color: white; box-shadow: 0 3px 8px #0f172a26 }
+
+/* Representaciones de los tres ejemplos. */
+.lf-panel {
+  border-radius: 18px; padding: 22px; color: white; font-variant-numeric: tabular-nums;
+  background: repeating-radial-gradient(circle at 93% 128%,transparent 0 11px,#ffffff12 12px,transparent 13px 16px),
+    linear-gradient(116deg,var(--deep),var(--accent));
+}
+.lf-receipt-layout, .lf-card-layout { display: grid; grid-template-columns: 1fr 1.08fr; gap: 16px; align-items: center }
+.lf-caption, .lf-small { font-size: 14px; font-weight: 600 }
+.lf-number { display: block; font-size: clamp(37px,4.1vw,52px); font-weight: 800; letter-spacing: -.055em; line-height: 1.2; margin-block: 8px }
+.lf-small { color: #f1f5ff; font-weight: 500 }
+.lf-receipt {
+  position: relative; padding: 13px 16px 15px; color: #1e293b; background: white; font-size: 13px;
+  border-radius: 10px 10px 0 0; filter: drop-shadow(0 7px 8px #0f172a25);
+}
+.lf-receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 6px;
+  background: linear-gradient(135deg,white 50%, transparent 51%) 0 0/12px 6px,
+    linear-gradient(225deg,white 50%,transparent 51%) 0 0/12px 6px;
+}
+.lf-receipt .lf-caption { color: var(--accent); font-weight: 800; margin-bottom: 6px }
+.lf-receipt dl div { padding-block: 2px }
+.lf-receipt dl div:nth-child(3) { border-top: 1px dashed #b0bacb; margin-top: 5px; padding-top: 6px }
+.lf-receipt dd, .lf-receipt div:nth-child(n+3) { font-weight: 700 }
+.lf-sample > .lf-note { margin-top: 14px; color: #334155 }
+.lf-details { margin-top: 6px; font-size: 14px }
+.lf-details summary { cursor: pointer; font-weight: 700; color: var(--accent); padding-block: 11px }
+.lf-details .lf-formula { color: var(--deep); font-weight: 700; background: var(--tint); border-radius: 9px; padding: 10px }
+.lf-tip, .lf-explain > div { display: flex; gap: 10px; padding: 13px 14px; font-size: 14px; border-radius: 14px; margin-top: 12px }
+.lf-tip { background: #fffbeb; color: #78350f }
+.lf-tip svg, .lf-explain svg { margin-top: 2px }
+.lf-card-art { padding: 16px; border-radius: 15px; border: 1px solid #ffffff55; background: linear-gradient(140deg,#ffffff27,#ffffff08); box-shadow: 0 6px 13px #1e064744 }
+.lf-dates { margin-left: 10px; font-size: 14px }
+.lf-dates dd { font-size: 20px; font-weight: 700 }
+.lf-dates div + div { margin-top: 10px; border-top: 1px solid #ffffff50; padding-top: 10px }
+.lf-card-payments { border-left: 3px solid var(--soft); padding-left: 14px; margin-top: 16px; font-size: 14px }
+.lf-card-payments b { color: var(--deep) }
+.lf-slider { margin-bottom: 10px; font-weight: 600; font-size: 14px }
+.lf-slider b { color: var(--accent); font-size: 17px }
+.lf-slider input { width: 100%; height: 32px; accent-color: var(--accent); display: block; cursor: pointer }
+.lf-debts p { margin-top: 12px; font-size: 14px }
+.lf-track { margin-top: 6px; border-radius: 9px; background: #ffffff30; overflow: hidden }
+.lf-track span { display: block; height: 8px; border-radius: 9px; background: #99f6e4; transition: width .32s }
+.lf-debts .lf-interest { padding-top: 9px; border-top: 1px solid #ffffff44; margin-top: 18px }
+.lf-interest strong { font-size: 23px }
+
+/* Ejercicios y referencias. */
+.lf-practice-label { margin-bottom: 14px }
+.lf-practice-label span:last-child { background: var(--tint); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 13px; font-weight: 700 }
+.lf-practice h2 { font-size: 19px; line-height: 1.4 }
+.lf-answers button {
+  text-align: left; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 12px;
+  border: 1px solid #d5deea; padding: 12px; min-height: 54px; border-radius: 14px;
+}
+.lf-answers button span { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; font-size: 13px; font-weight: 700; color: #475569; background: #f1f5f9; border-radius: 50% }
+.lf-answers button[aria-disabled=true] { cursor: default }
+.lf-answers button[aria-disabled=false]:hover { background: var(--tint); border-color: var(--accent) }
+.lf-answers button.lf-right, .lf-success { background: #ecfdf5; color: #065f46; border-color: #10b981 }
+.lf-answers button.lf-right span { background: #047857; color: white }
+.lf-answers button.lf-wrong, .lf-hint { background: #fff7ed; color: #9a3412; border-color: #f59e0b }
+.lf-explain b { display: block; margin-bottom: 2px }
+.lf-help, .lf-finish p { color: #475569; font-size: 14px }
+.lf-finish { text-align: center; color: var(--accent) }
+.lf-finish > svg { margin: 18px auto 8px }
+.lf-finish p { margin-top: 6px }
+.lf-next { background: var(--accent); color: white; min-height: 48px; margin-top: 16px; width: 100% }
+.lf-next:hover { background: var(--deep) }
+.lf-reset { color: var(--accent); margin-top: 5px }
+.lf-reset:hover { background: var(--tint) }
+.lf-sources { font-size: 13px; color: #475569; margin-top: 25px }
+.lf-sources div { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 10px }
+.lf-sources a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; gap: 3px }
+@media (prefers-reduced-motion:no-preference) {
+  .lf-number, .lf-dates, .lf-dots .lf-filled { animation: pop-in .3s ease-out }
+  .lf-topics button:active, .lf-next:active { transform: scale(.98) }
+}
+@media (max-width: 970px) {
+  .lf-box { padding: 18px }
+  .lf-panel { padding: 16px }
+  .lf-receipt { padding-inline: 10px }
+  .lf-grid { gap: 16px }
+}
+@media (max-width: 839px) {
+  .lf-grid { grid-template-columns: minmax(0,1fr) }
+  .lf-content { max-width: 680px }
+  .lf-topics { gap: 8px }
+  .lf-topics button { padding: 10px; gap: 8px; font-size: 14px }
+  .lf-complete { position: absolute; right: 4px; top: 4px; background: white; border-radius: 50% }
+}
+@media (max-width: 620px) {
+  .lf-wrap { width: calc(100% - 28px) }
+  .lf-content { padding-top: 16px }
+  .lf-bar .lf-wrap { min-height: 58px }
+  .lf-bar button { padding-inline: 12px }
+  .lf-bar button span { display: none }
+  .lf-brand { font-size: 21px; gap: 7px }
+  .lf-brand > span { width: 34px; height: 34px }
+  .lf-intro p { font-size: 11px; letter-spacing: .04em; gap: 5px }
+  .lf-progress { flex-direction: column; align-items: end; gap: 3px; font-size: 12px }
+  .lf-dots i { width: 14px; height: 5px }
+  .lf-topics { margin: 13px 0 19px }
+  .lf-topics button { font-size: 13px; line-height: 1.23; flex-direction: column; padding: 10px 4px; border-radius: 14px; text-wrap: balance }
+  .lf-topics button > span { width: 32px; height: 32px }
+  .lf-introduction { margin-bottom: 16px }
+  .lf-introduction p { font-size: 15px }
+  .lf-box { padding: 16px; border-radius: 18px }
+  .lf-box h2 { font-size: 19px }
+  .lf-options button { font-size: 13px; min-height: 44px; line-height: 1.22 }
+  .lf-sources div { align-items: start; flex-direction: column }
+}
+@media (max-width: 485px) {
+  .lf-receipt-layout, .lf-card-layout { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .lf-receipt-layout { padding-bottom: 20px }
+  .lf-receipt-layout > div:first-child, .lf-card-art { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 5px }
+  .lf-number { grid-area: 1 / 2 / 3 / 3; justify-self: end; margin: 0; font-size: clamp(29px,8.6vw,39px) }
+  .lf-small { font-size: 12px }
+  .lf-caption { font-size: 13px }
+  .lf-receipt { padding: 10px 14px }
+  .lf-card-art { padding: 12px }
+  .lf-dates { margin: 0; display: flex; justify-content: space-between; font-size: 12px }
+  .lf-dates div + div { margin: 0; padding: 0; border: 0; text-align: right }
+  .lf-dates dd { font-size: 16px }
+  .lf-debts p { font-size: 13px; flex-wrap: wrap; gap: 4px }
+}
+@media (max-width: 359px) {
+  .lf-box, .lf-panel { padding-inline: 12px }
+  .lf-intro p svg, .lf-options svg { display: none }
+  .lf-topics button { font-size: 12px }
+}
+.lf-card-art, .lf-dates, .lf-panel > div, .lf-panel .lf-number {
+  min-width: 0; overflow-wrap: anywhere;
+}
