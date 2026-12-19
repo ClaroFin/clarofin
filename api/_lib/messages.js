@@ -1,0 +1,20 @@
+/** Mensajes para el usuario. Nunca incluyen datos del contrato, claves ni detalles internos. */
+export const ERROR_MESSAGES = {
+  method_not_allowed: 'Método no permitido.',
+  forbidden_origin: 'Solicitud no permitida desde este origen.',
+  unsupported_media_type: 'El formato de la solicitud no es válido.',
+  invalid_body: 'La solicitud no es válida.',
+  consent_required: 'Falta la autorización para enviar el texto a Gemini.',
+  invalid_text: 'El contenido no es texto válido.',
+  empty_text: 'Pega primero el texto de una cláusula o contrato para analizarlo.',
+  text_too_short: 'El texto es muy corto para analizarlo. Pega una cláusula completa.',
+  text_too_long: 'El texto es demasiado largo. Divídelo en partes y analiza una a la vez.',
+  payload_too_large: 'La solicitud es demasiado grande. Divide el texto en partes.',
+  rate_limited: 'Hiciste varias consultas seguidas. Espera unos minutos e inténtalo de nuevo.',
+  ai_quota: 'El servicio de IA alcanzó su límite de uso por ahora. Inténtalo más tarde o usa el análisis local.',
+  ai_unavailable: 'El servicio de IA no está disponible en este momento. Inténtalo más tarde o usa el análisis local.',
+  ai_timeout: 'El servicio de IA tardó demasiado en responder. Inténtalo de nuevo o usa el análisis local.',
+  ai_blocked: 'El servicio de IA no pudo procesar este texto. Prueba con otro fragmento o usa el análisis local.',
+  ai_bad_response: 'La IA devolvió una respuesta que no pudimos interpretar. Inténtalo de nuevo o usa el análisis local.',
+  server_error: 'El análisis con IA no está disponible por ahora. Puedes usar el análisis local.',
+}
