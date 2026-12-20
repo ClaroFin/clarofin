@@ -410,6 +410,7 @@ test('no se registra el contrato, datos personales ni la clave (flujo exitoso y 
       },
     ]) {
       const { handler } = setup({ fetchImpl })
+      await call(handler, { body: { text: VALID, aiConsent: true } })
       await call(handler, { body: { text: personal, aiConsent: true } })
     }
   })
@@ -453,4 +454,16 @@ test('validateAiResult: recorta, normaliza niveles y descarta citas inventadas',
   assert.equal(out.questions.length, 12)
   assert.equal(validateAiResult(null), null)
   assert.equal(validateAiResult('texto'), null)
+})
+
+test('el servidor bloquea datos directos sin contactar a Google ni reflejarlos', async () => {
+  const {handler,calls} = setup()
+  for (const value of ['ana@example.com','CURP GAPA800101HDFRRN09','Nombre: Juan Pérez','Calle Roble 23',
+    'Contrato: ABC-1345','INE 12345678','55 1234 5678','4111 1111 1111 1111','Documento confidencial','ana arroba ejemplo punto com']) {
+    const res = await call(handler,{body:{text:VALID + ' ' + value,aiConsent:true}})
+    assert.equal(res.statusCode,422,value)
+    assert.equal(res.json().code,'privacy_blocked')
+    assert.ok(!res.body.includes(value))
+  }
+  assert.equal(calls.length,0)
 })

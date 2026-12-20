@@ -195,14 +195,33 @@ test('análisis local sin Gemini y fallback: funciona con Gemini caído y sin to
   assert.equal(used, 0)
 })
 
-test('redacción reutilizada: oculta datos evidentes por defecto y puede desactivarse; describe lo ocultado', () => {
+test('redacción reutilizada: oculta datos evidentes por defecto aunque se intente desactivar; describe lo ocultado', () => {
   const raw = `${VALID} CURP GAPA800101HDFRRN09, correo ana@example.com, tel 55 1234 5678.`
   const on = prepareAiPayload(raw)
   assert.ok(!on.text.includes('GAPA800101HDFRRN09') && !on.text.includes('ana@example.com'))
   assert.ok(on.total >= 3)
   assert.match(describeRedaction(on.found), /CURP/)
   const off = prepareAiPayload(raw, { redact: false })
-  assert.equal(off.text, raw)
-  assert.equal(off.total, 0)
+  assert.deepEqual(off, on)
   assert.equal(prepareAiPayload(undefined).text, '')
+})
+
+test('nombres, domicilios e identificadores con etiqueta se ocultan sin alterar cifras financieras', () => {
+  const financial = 'El préstamo de $20,000 se paga a 12 meses con tasa anual del 45% y comisión del 6%.'
+  for (const value of ['Nombre: Juan Pérez','Domicilio: Calle Luna 123, Toluca','Contrato: AB-2345','INE 12345678','Cuenta 1234 5678']) {
+    const prepared = prepareAiPayload(value + '\n' + financial, {redact:false})
+    assert.ok(prepared.text.startsWith('['),value)
+    assert.ok(prepared.text.endsWith(financial))
+    assert.ok(canSendToAi({text:prepared.text,aiConsent:true,confirmed:true}).ok)
+  }
+  assert.equal(prepareAiPayload(financial).text,financial)
+  assert.ok(!prepareAiPayload('El acreditado Juan Pérez, con correo ana@example.com').text.includes('Juan'))
+})
+test('indicios residuales o datos sin filtrar impiden toda petición',async () => {
+  let calls = 0
+  for (const value of ['Calle Luna 43','ana arroba ejemplo punto com','ana@example.com','ana＠ejemplo.com','55.1234.5678','GAPA800101HDFRRN09','Confidencial']) {
+    const result = await requestAiExplanation({text: VALID+' '+value,aiConsent:true,confirmed:true,fetchImpl:async()=>{calls++}})
+    assert.equal(result.code,'privacy_blocked',value)
+  }
+  assert.equal(calls,0)
 })

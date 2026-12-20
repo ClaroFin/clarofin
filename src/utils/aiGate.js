@@ -5,7 +5,7 @@
  * explícita antes de CADA envío.
  */
 import { validateText } from './analysisGate.js'
-import { redactPersonalData } from './redaction.js'
+import { protect, privacyIssue } from './aiPrivacy.js'
 
 export const AI_GATE_MESSAGES = {
   no_ai_consent: 'Para usar el análisis con IA debes aceptar, por separado, que el texto se envíe a Google (Gemini).',
@@ -24,6 +24,8 @@ export function checkAiReadiness({ text, aiConsent }) {
 export function canSendToAi({ text, aiConsent, confirmed }) {
   const readiness = checkAiReadiness({ text, aiConsent })
   if (!readiness.ok) return readiness
+  const issue = privacyIssue(text)
+  if (issue) return { ok: false, code: 'privacy_blocked', message: 'Posible dato pendiente de revisar (' + issue + '). Cancela y edita el original o usa el análisis local.' }
   if (confirmed !== true) return { ok: false, code: 'not_confirmed', message: AI_GATE_MESSAGES.not_confirmed }
   return { ok: true }
 }
@@ -32,13 +34,13 @@ export function canSendToAi({ text, aiConsent, confirmed }) {
  * Prepara exactamente el texto que se mostrará en la vista previa y se enviará.
  * La redacción es de mejor esfuerzo y NO garantiza anonimización.
  */
-export function prepareAiPayload(text, { redact = true } = {}) {
+export function prepareAiPayload(text) {
   if (typeof text !== 'string') return { text: '', found: {}, total: 0 }
-  if (!redact) return { text, found: {}, total: 0 }
-  return redactPersonalData(text)
+  return protect(text)
 }
 
 export const REDACTION_LABELS = {
+  name: 'nombres', address: 'domicilios', id: 'identificadores',
   curp: 'CURP',
   claveElector: 'clave de elector',
   rfc: 'RFC',

@@ -13,6 +13,7 @@ export const AI_ERROR_MESSAGES = {
   ai_quota: 'El servicio de IA alcanzó su límite de uso por ahora. Inténtalo más tarde o usa el análisis local.',
   ai_unavailable: 'El servicio de IA no está disponible en este momento. Inténtalo más tarde o usa el análisis local.',
   ai_timeout: 'El servicio de IA tardó demasiado en responder. Inténtalo de nuevo o usa el análisis local.',
+  privacy_blocked: 'Envío bloqueado por privacidad. Revisa el texto o usa el análisis local.',
   ai_blocked: 'El servicio de IA no pudo procesar este texto. Prueba con otro fragmento o usa el análisis local.',
   ai_bad_response: 'La IA devolvió una respuesta que no pudimos interpretar. Inténtalo de nuevo o usa el análisis local.',
   text_too_long: 'El texto es demasiado largo. Divídelo en partes y analiza una a la vez.',

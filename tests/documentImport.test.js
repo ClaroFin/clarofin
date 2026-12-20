@@ -70,7 +70,10 @@ test('los lectores de archivos no hacen envíos ni almacenan contratos', () => {
   assert.match(ocr, /cacheMethod: 'none'/)
 })
 
-test('cambiar la ocultación de datos invalida la confirmación del envío', () => {
+test('la protección es obligatoria y la confirmación empieza desmarcada', () => {
   const dialog = readFileSync(new URL('../src/components/AiPreviewDialog.jsx', import.meta.url), 'utf8')
-  assert.match(dialog, /setRedact\(event\.target\.checked\)[\s;]*setConfirmed\(false\)/)
+  assert.doesNotMatch(dialog, /setRedact|checked=\{redact\}/)
+  assert.match(dialog, /const \[confirmed, setConfirmed\] = useState\(false\)/)
+  assert.match(dialog, /disabled=\{!gate.ok\}/)
+  assert.equal(dialog.match(/type="checkbox"/g).length, 1)
 })

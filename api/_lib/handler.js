@@ -1,3 +1,4 @@
+import { privacyIssue } from '../../src/utils/aiPrivacy.js'
 import { DEFAULT_MODEL, GEMINI_TIMEOUT_MS, MAX_BODY_BYTES } from './limits.js'
 import { ERROR_MESSAGES } from './messages.js'
 import { validateExplainBody } from './validate.js'
@@ -122,6 +123,7 @@ export function createHandler({
 
       const validation = validateExplainBody(parsed.body)
       if (!validation.ok) return sendError(res, validation.status, validation.code)
+      if (privacyIssue(validation.text)) return sendError(res, 422, 'privacy_blocked')
 
       const apiKey = typeof env.GEMINI_API_KEY === 'string' ? env.GEMINI_API_KEY.trim() : ''
       if (!apiKey) {

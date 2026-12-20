@@ -13,7 +13,7 @@ const NOTICES = [
   },
   {
     icon: UserX,
-    text: 'Antes de enviar podrás revisar el texto. Ocultamos automáticamente datos personales evidentes, pero es un apoyo de mejor esfuerzo: no garantiza anonimizar. Nombres, direcciones y otros datos pueden quedar. Si estás probando, usa documentos ficticios o anonimizados.',
+    text: 'Usa solo ejemplos ficticios o fragmentos sin información personal, sensible ni confidencial. El filtro obligatorio no garantiza anonimizar el texto. Para contratos privados elige análisis local.',
   },
   {
     icon: TriangleAlert,
