@@ -37,7 +37,7 @@ export default function NumberField({
           onChange={(event) => onChange(event.target.value)}
           aria-invalid={Boolean(error)}
           aria-describedby={messageId}
-          className={`min-w-0 flex-1 bg-transparent py-3.5 text-lg font-semibold text-ink outline-none placeholder:font-normal placeholder:text-slate-400 ${
+          className={`min-w-0 flex-1 bg-transparent py-3.5 text-lg font-semibold text-ink focus-visible:outline-none! placeholder:font-normal placeholder:text-slate-400 ${
             prefix ? 'pl-2' : 'pl-4'
           } ${suffix ? 'pr-2' : 'pr-4'}`}
         />
