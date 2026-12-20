@@ -7,8 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (rel) => readFileSync(resolve(root, rel), 'utf8')
-const sha = (rel) => createHash('sha256').update(readFileSync(resolve(root, rel))).digest('hex')
-
+const sha = (rel) => createHash('sha256').update(readFileSync(resolve(root, rel), 'utf8').replace(/\r\n/g, '\n')).digest('hex')
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name)

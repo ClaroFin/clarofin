@@ -1,0 +1,33 @@
+.kiro-tip {
+  color: #15233d;
+  margin: 0 0 1.25rem;
+  background: linear-gradient(105deg,var(--kiro-tint),white 85%);
+  border: 1px solid var(--kiro-tint);
+  border-radius: 1.25rem;
+  box-shadow: 0 3px 14px #17255008;
+}
+.kiro-tip summary {
+  display:flex; align-items:center; gap:.8rem; padding:.35rem 1rem .35rem .65rem;
+  list-style:none; cursor:pointer; border-radius:inherit;
+}
+.kiro-tip summary::-webkit-details-marker { display:none }
+.kiro-tip img { width:4.75rem; height:4.75rem; object-fit:contain; flex:none }
+.kiro-tip small { display:block; color:var(--kiro-ink); font-size:.8rem; font-weight:700 }
+.kiro-tip strong { display:block; line-height:1.35; margin-top:.12rem }
+.kiro-tip summary svg { margin-left:auto; flex:none; color:var(--kiro-ink) }
+.kiro-tip[open] summary svg { transform:rotate(180deg) }
+.kiro-body { padding:0 1.4rem 1rem 6.2rem; line-height:1.55; max-width:54rem }
+.kiro-body button { color:var(--kiro-ink); text-decoration:underline; font-weight:700; min-height:44px; cursor:pointer }
+@media(max-width:540px){
+  .kiro-tip img { width:3.6rem; height:3.6rem }
+  .kiro-tip summary { gap:.5rem; padding:.65rem }
+  .kiro-tip strong { font-size:.91rem }
+  .kiro-body { padding:.15rem 1rem .85rem }
+}
+@media(prefers-reduced-motion:no-preference){
+  .kiro-tip img { animation:kiro-saludo .65s ease-out }
+  .kiro-tip summary svg { transition:transform .2s }
+  .kiro-tip[open] img { animation:kiro-asiente .45s ease-out }
+}
+@keyframes kiro-saludo { 45% { transform:translateY(-3px) rotate(-5deg) } }
+@keyframes kiro-asiente { 50% { transform:rotate(5deg) } }

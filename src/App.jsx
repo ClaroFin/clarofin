@@ -1,3 +1,4 @@
+import Kiro from './kiro/Kiro.jsx'
 import { useState } from 'react'
 import Header from './components/Header.jsx'
 import { BottomNavigation } from './components/Navigation.jsx'
@@ -41,6 +42,7 @@ export default function App() {
       <Header activeTool={activeTool} onChange={handleChange} />
       <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 md:py-10">
         <div key={activeTool} className="anim-screen">
+          <Kiro screen={activeTool} />
           <Page />
         </div>
       </main>

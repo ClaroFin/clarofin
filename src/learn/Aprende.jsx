@@ -1,3 +1,4 @@
+import Kiro from '../kiro/Kiro.jsx'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import {
@@ -188,6 +189,7 @@ export default function Aprende() {
                     <h1 tabIndex={-1} ref={heading}>{lesson.title}</h1>
                     <p>{lesson.intro}</p>
                   </div>
+                  <Kiro screen="learn" />
                   <div className="lf-grid">
                     <section className="lf-box lf-sample" aria-label="Ejemplo interactivo">
                       <Example />
