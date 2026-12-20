@@ -15,12 +15,13 @@ import {
 } from 'lucide-react'
 import NumberField from '../components/NumberField.jsx'
 import CostBar from '../components/CostBar.jsx'
-import RiskAlert from '../components/RiskAlert.jsx'
+import { products } from '../utils/market.js'
+import MarketComparison from '../components/RiskAlert.jsx'
 import AnimatedNumber from '../components/AnimatedNumber.jsx'
 import { FREQUENCIES, sanitizeNumericInput, simulateLoan } from '../utils/loanCalculations.js'
 import { formatCurrency, formatInteger, formatPercent } from '../utils/currencyFormatter.js'
 
-const EMPTY_FORM = { amount: '', rate: '', months: '', frequency: 'monthly' }
+const EMPTY_FORM = { type: 'other', amount: '', rate: '', months: '', frequency: 'monthly' }
 const FIELD_ORDER = ['amount', 'rate', 'months']
 
 const EDUCATION = [
@@ -58,7 +59,8 @@ export default function LoanSimulator() {
   }, [result])
 
   const updateField = (field) => (value) => {
-    const next = field === 'frequency' ? value : sanitizeNumericInput(value)
+    const next = ['frequency', 'type'].includes(field) ? value : sanitizeNumericInput(value)
+    setResult(null)
     setForm((prev) => ({ ...prev, [field]: next }))
     setErrors((prev) => ({ ...prev, [field]: undefined, form: undefined }))
   }
@@ -76,7 +78,7 @@ export default function LoanSimulator() {
     }
 
     setErrors({})
-    setResult(outcome.result)
+    setResult({ ...outcome.result, type: form.type })
   }
 
   const handleReset = () => {
@@ -114,6 +116,14 @@ export default function LoanSimulator() {
           style={{ '--d': '80ms' }}
         >
           <div className="space-y-5">
+            <label className="block text-sm font-semibold text-ink">
+              Tipo de préstamo
+              <select value={form.type} onChange={e => updateField('type')(e.target.value)}
+                className="mt-2 block w-full rounded-xl border border-slate-300 bg-white p-3 text-base font-normal text-navy focus:border-brand">
+                {Object.entries(products).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+              <span className="mt-1 block text-xs font-normal text-muted">Elige una categoría para comparar tu tasa con Banxico.</span>
+            </label>
             <NumberField
               id="field-amount"
               label="Monto del préstamo"
@@ -132,7 +142,7 @@ export default function LoanSimulator() {
               value={form.rate}
               onChange={updateField('rate')}
               error={errors.rate}
-              hint="Si no cobra intereses, escribe 0."
+              hint="Usa la tasa anual ordinaria, no el CAT. Sin intereses, escribe 0."
             />
             <NumberField
               id="field-months"
@@ -235,7 +245,7 @@ export default function LoanSimulator() {
                   className="col-span-2 sm:col-span-1"
                   style={{ '--d': '260ms' }}
                   icon={TrendingUp}
-                  tone={result.level}
+                  tone="violet"
                   label="Total de intereses"
                   value={<AnimatedNumber value={result.totalInterest} format={formatCurrency} delay={360} />}
                 />
@@ -243,7 +253,7 @@ export default function LoanSimulator() {
                   className="col-span-2"
                   style={{ '--d': '340ms' }}
                   icon={Percent}
-                  tone={result.level}
+                  tone="violet"
                   label="Intereses sobre el capital"
                   value={<AnimatedNumber value={result.interestPercent} format={formatPercent} delay={440} />}
                 />
@@ -256,16 +266,16 @@ export default function LoanSimulator() {
                   interest={result.totalInterest}
                   principalShare={result.principalShare}
                   interestShare={result.interestShare}
-                  level={result.level}
+                  level="neutral"
                 />
               </div>
 
               <div className="anim-fade-up" style={{ '--d': '500ms' }}>
-                <RiskAlert level={result.level} interestPercent={result.interestPercent} />
+                <MarketComparison result={result} />
               </div>
 
               <p className="text-xs leading-relaxed text-muted">
-                Cálculo para {formatCurrency(result.principal)} a {formatPercent(result.annualRate)} anual,{' '}
+                Cálculo para {formatCurrency(result.principal)} a {result.annualRate}% anual,{' '}
                 {formatInteger(result.months)} {result.months === 1 ? 'mes' : 'meses'}, pagos{' '}
                 {frequency.label.toLowerCase()}s.
               </p>

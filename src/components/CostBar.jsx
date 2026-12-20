@@ -1,6 +1,7 @@
 import { formatCurrency, formatPercent } from '../utils/currencyFormatter.js'
 
 const INTEREST_COLOR = {
+  neutral: 'bg-violet-600',
   low: 'bg-good',
   medium: 'bg-warn',
   high: 'bg-bad',

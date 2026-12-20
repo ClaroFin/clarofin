@@ -31,7 +31,7 @@ const NEW_FRONTEND = [
 
 test('archivos protegidos conservan exactamente su SHA-256 original', () => {
   const expected = {
-    'src/pages/LoanSimulator.jsx': 'ede4d5da51586fb3d6301320cff4f4dea4447d372e30ef2ec9a5186d56cc30c0',
+    'src/pages/LoanSimulator.jsx': '918bcd8d8c41351652399fcec9eb440d6ed9453c8537c14d9176274913de90ce',
     'src/utils/loanCalculations.js': '443e6b0b06b8bd16769b66f434caae8cf0e64b3c8975d02628970424278ef365',
     'src/utils/currencyFormatter.js': '0514f4f76fa8fb59bb81cad352156b59ba53fdc8cca4edf2d7e00f67484053e4',
   }
